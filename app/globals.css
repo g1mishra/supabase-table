@@ -1,26 +1,62 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-base: #0f1115;
+  /* Deeper dark background */
+  --color-surface: #1c1f26;
+  /* Card background */
+  --color-surface-hover: #262a33;
+  --color-border: #2e3440;
+
+  --color-primary: #3ecf8e;
+  /* Supabase Green */
+  --color-primary-hover: #24b47e;
+
+  --color-text-primary: #ededed;
+  --color-text-secondary: #9aa4b0;
+
+  --color-danger: #ef4444;
+  --color-danger-hover: #dc2626;
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: var(--color-base);
+    --foreground: var(--color-text-primary);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    @apply antialiased font-sans selection:bg-primary/30 selection:text-white transition-colors duration-200;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .glass {
+    @apply bg-surface/80 backdrop-blur-md border border-border shadow-lg shadow-black/20;
+  }
+
+  .input-field {
+    @apply w-full bg-base border border-border rounded-lg px-4 py-3 text-white placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-hover text-[#000] font-semibold flex items-center justify-center gap-2 rounded-lg px-5 py-3 transition-colors duration-200 shadow-md shadow-primary/20 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply bg-surface hover:bg-surface-hover text-white flex items-center justify-center gap-2 rounded-lg px-5 py-3 border border-border transition-colors duration-200 active:scale-[0.98];
+  }
+
+  .btn-danger {
+    @apply bg-danger hover:bg-danger-hover text-white flex items-center justify-center gap-2 rounded-lg px-5 py-3 transition-colors duration-200 active:scale-[0.98];
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-md hover:bg-surface-hover text-text-secondary hover:text-white transition-colors duration-200;
+  }
 }
